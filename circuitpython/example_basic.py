@@ -20,6 +20,7 @@ Compatible with: Raspberry Pi Pico, Adafruit boards, and other CircuitPython dev
 import board
 import busio
 import time
+import math
 from lib.cjmcu3001 import CJMCU3001
 
 # Initialize I2C
@@ -31,9 +32,9 @@ sensor = CJMCU3001(i2c)  # Default address 0x44
 
 # Display sensor information
 print("Sensor initialized successfully!")
-print(f"Manufacturer ID: 0x{sensor.manufacturer_id:04X}")
-print(f"Device ID: 0x{sensor.device_id:04X}")
-print(f"Configuration: 0x{sensor.config:04X}")
+print("Manufacturer ID: 0x{:04X}".format(sensor.manufacturer_id))
+print("Device ID: 0x{:04X}".format(sensor.device_id))
+print("Configuration: 0x{:04X}".format(sensor.config))
 print()
 
 
@@ -83,21 +84,20 @@ try:
         description = interpret_light_level(lux)
 
         # Display results
-        print(f"\nLight Intensity: {lux:10.2f} lux")
-        print(f"Level: {description}")
-        print(f"Raw values: Exponent={exponent}, Mantissa={mantissa}")
+        print("\nLight Intensity: {:10.2f} lux".format(lux))
+        print("Level: {}".format(description))
+        print("Raw values: Exponent={}, Mantissa={}".format(exponent, mantissa))
 
         if overflow:
             print("WARNING: Sensor overflow detected!")
 
         # Visual bar representation (scaled logarithmically)
         if lux > 0:
-            import math
             bar_length = int(min(50, max(0, math.log10(lux) * 10)))
             bar = "█" * bar_length
-            print(f"[{bar:<50}]")
+            print("[" + bar + " " * (50 - len(bar)) + "]")
         else:
-            print(f"[{'':<50}]")
+            print("[" + " " * 50 + "]")
 
         print("-" * 70)
         time.sleep(1)  # Wait 1 second before next reading

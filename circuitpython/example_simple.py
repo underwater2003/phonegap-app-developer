@@ -32,6 +32,6 @@ while True:
     lux = sensor.read_lux()
 
     # Display result
-    print(f"Light intensity: {lux:8.2f} lux")
+    print("Light intensity: {:8.2f} lux".format(lux))
 
     time.sleep(1)  # Update every second

@@ -75,7 +75,7 @@ class CJMCU3001:
         >>> i2c = busio.I2C(board.SCL, board.SDA)
         >>> sensor = CJMCU3001(i2c)
         >>> lux = sensor.read_lux()
-        >>> print(f"Light intensity: {lux:.2f} lux")
+        >>> print("Light intensity: {:.2f} lux".format(lux))
     """
 
     def __init__(self, i2c, address=OPT3001_ADDRESS_GND):
@@ -88,16 +88,12 @@ class CJMCU3001:
         dev_id = self._read_register(OPT3001_REG_DEVICE_ID)
 
         if mfg_id != OPT3001_MANUFACTURER_ID:
-            raise RuntimeError(
-                f"Failed to find OPT3001! Manufacturer ID: 0x{mfg_id:04X} "
-                f"(expected 0x{OPT3001_MANUFACTURER_ID:04X})"
-            )
+            msg = "Failed to find OPT3001! Manufacturer ID: 0x{:04X} (expected 0x{:04X})"
+            raise RuntimeError(msg.format(mfg_id, OPT3001_MANUFACTURER_ID))
 
         if dev_id != OPT3001_DEVICE_ID:
-            raise RuntimeError(
-                f"Failed to find OPT3001! Device ID: 0x{dev_id:04X} "
-                f"(expected 0x{OPT3001_DEVICE_ID:04X})"
-            )
+            msg = "Failed to find OPT3001! Device ID: 0x{:04X} (expected 0x{:04X})"
+            raise RuntimeError(msg.format(dev_id, OPT3001_DEVICE_ID))
 
         # Initialize the sensor with default configuration
         self._initialize()
